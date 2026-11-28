@@ -1,0 +1,41 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card bg-white p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+        <h4 class="fw-bold mb-0">
+          <i class="bi <%= lEdicao ? 'bi-pencil-square text-primary' : 'bi-plus-circle text-success' %> me-2"></i>
+          <%= lEdicao ? 'Editar Tag #' + oTag.nId : 'Cadastrar Nova Tag' %>
+        </h4>
+        <a href="/tags" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Voltar
+        </a>
+      </div>
+
+      <% if (cErro) { %>
+        <div class="alert alert-danger" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+        </div>
+      <% } %>
+
+      <form action="<%= lEdicao ? '/tags/' + oTag.nId + '/editar' : '/tags' %>" method="POST">
+        <div class="mb-3">
+          <label for="cNome" class="form-label fw-semibold">Nome da Tag *</label>
+          <input type="text" class="form-control" id="cNome" name="cNome" value="<%= oTag.cNome || '' %>" required placeholder="Ex: Urgente, UTFPR, Recorrente, Lazer">
+          <small class="text-muted">A tag poderá ser associada a múltiplas transações (N:N).</small>
+        </div>
+
+        <div class="mb-4">
+          <label for="cCor" class="form-label fw-semibold">Cor da Tag</label>
+          <input type="color" class="form-control form-control-color w-100" id="cCor" name="cCor" value="<%= oTag.cCor || '#0EA5E9' %>">
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/tags" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-check-lg me-1"></i> <%= lEdicao ? 'Salvar Alterações' : 'Criar Tag' %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

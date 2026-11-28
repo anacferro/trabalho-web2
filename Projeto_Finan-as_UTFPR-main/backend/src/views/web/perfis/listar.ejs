@@ -1,0 +1,79 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="fw-bold mb-1"><i class="bi bi-shield-lock text-primary me-2"></i>Perfis de Usuário</h2>
+    <p class="text-muted mb-0">Requisito: no mínimo 3 perfis com diferentes permissões (ADMIN, GERENTE, USUARIO).</p>
+  </div>
+  <% if (oUsuarioLogado.cPerfilNome === 'ADMIN') { %>
+    <a href="/perfis/novo" class="btn btn-primary d-flex align-items-center gap-1 shadow-sm">
+      <i class="bi bi-plus-lg"></i> Novo Perfil
+    </a>
+  <% } %>
+</div>
+
+<% if (cSucesso) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i><%= cSucesso %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<% if (cErro) { %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<div class="card bg-white p-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Descrição</th>
+          <th>Status</th>
+          <th>Usuários Vinculados</th>
+          <th class="text-end text-nowrap" style="min-width: 105px;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% mPerfis.forEach(p => { %>
+          <tr>
+            <td><strong>#<%= p.nId %></strong></td>
+            <td>
+              <span class="badge <%= p.cNome === 'ADMIN' ? 'badge-perfil-admin' : (p.cNome === 'GERENTE' ? 'badge-perfil-gerente' : 'badge-perfil-usuario') %> fs-6">
+                <%= p.cNome %>
+              </span>
+            </td>
+            <td><%= p.cDescricao %></td>
+            <td>
+              <span class="badge bg-<%= p.lAtivo ? 'success' : 'secondary' %>">
+                <%= p.lAtivo ? 'Ativo' : 'Inativo' %>
+              </span>
+            </td>
+            <td><span class="badge bg-light text-dark border"><%= p._count ? p._count.mUsuarios : 0 %> usuário(s)</span></td>
+            <td class="text-end text-nowrap">
+              <% if (oUsuarioLogado.cPerfilNome === 'ADMIN') { %>
+                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                  <a href="/perfis/<%= p.nId %>/editar" class="btn btn-sm btn-outline-primary btn-acao" title="Editar">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <% if (!['ADMIN', 'GERENTE', 'USUARIO'].includes(p.cNome)) { %>
+                    <form action="/perfis/<%= p.nId %>/excluir" method="POST" class="d-inline m-0" onsubmit="return confirm('Confirma a exclusão deste perfil?')">
+                      <button type="submit" class="btn btn-sm btn-outline-danger btn-acao" title="Excluir">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </form>
+                  <% } %>
+                </div>
+              <% } else { %>
+                <span class="text-muted small">Apenas leitura</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Perfil {
+  nId          Int       @id @default(autoincrement())
+  cNome        String    @unique
+  cDescricao   String
+  lAtivo       Boolean   @default(true)
+  dCriadoEm    DateTime  @default(now())
+  dAtualizadoEm DateTime @updatedAt
+  mUsuarios    Usuario[]
+
+  @@map("perfis")
+}
+
+model Usuario {
+  nId          Int          @id @default(autoincrement())
+  cNome        String
+  cEmail       String       @unique
+  cSenha       String
+  nPerfilId    Int
+  oPerfil      Perfil       @relation(fields: [nPerfilId], references: [nId], onDelete: Restrict)
+  lAtivo       Boolean      @default(true)
+  dCriadoEm    DateTime     @default(now())
+  dAtualizadoEm DateTime    @updatedAt
+  mTransacoes  Transacao[]
+  mOrcamentos  Orcamento[]
+
+  @@map("usuarios")
+}
+
+model Categoria {
+  nId          Int          @id @default(autoincrement())
+  cNome        String       @unique
+  cTipo        String       @default("DESPESA") // "RECEITA" ou "DESPESA"
+  cCor         String       @default("#4F46E5")
+  cIcone       String       @default("bi-tag")
+  dCriadoEm    DateTime     @default(now())
+  dAtualizadoEm DateTime    @updatedAt
+  mTransacoes  Transacao[]
+  mOrcamentos  Orcamento[]
+
+  @@map("categorias")
+}
+
+model Tag {
+  nId          Int            @id @default(autoincrement())
+  cNome        String         @unique
+  cCor         String         @default("#0EA5E9")
+  dCriadoEm    DateTime       @default(now())
+  dAtualizadoEm DateTime      @updatedAt
+  mTransacoes  TransacaoTag[]
+
+  @@map("tags")
+}
+
+model Transacao {
+  nId          Int            @id @default(autoincrement())
+  cDescricao   String
+  nValor       Float
+  cTipo        String         @default("DESPESA") // "RECEITA" ou "DESPESA"
+  dData        DateTime       @default(now())
+  lPago        Boolean        @default(true)
+  nUsuarioId   Int
+  oUsuario     Usuario        @relation(fields: [nUsuarioId], references: [nId], onDelete: Cascade)
+  nCategoriaId Int
+  oCategoria   Categoria      @relation(fields: [nCategoriaId], references: [nId], onDelete: Restrict)
+  dCriadoEm    DateTime       @default(now())
+  dAtualizadoEm DateTime      @updatedAt
+  mTags        TransacaoTag[]
+
+  @@map("transacoes")
+}
+
+model TransacaoTag {
+  nTransacaoId Int
+  oTransacao   Transacao @relation(fields: [nTransacaoId], references: [nId], onDelete: Cascade)
+  nTagId       Int
+  oTag         Tag       @relation(fields: [nTagId], references: [nId], onDelete: Cascade)
+  dCriadoEm    DateTime  @default(now())
+
+  @@id([nTransacaoId, nTagId])
+  @@map("transacoes_tags")
+}
+
+model Orcamento {
+  nId          Int        @id @default(autoincrement())
+  cTitulo      String
+  nValorLimite Float
+  nMes         Int
+  nAno         Int
+  nUsuarioId   Int
+  oUsuario     Usuario    @relation(fields: [nUsuarioId], references: [nId], onDelete: Cascade)
+  nCategoriaId Int?
+  oCategoria   Categoria? @relation(fields: [nCategoriaId], references: [nId], onDelete: SetNull)
+  dCriadoEm    DateTime   @default(now())
+  dAtualizadoEm DateTime  @updatedAt
+
+  @@map("orcamentos")
+}

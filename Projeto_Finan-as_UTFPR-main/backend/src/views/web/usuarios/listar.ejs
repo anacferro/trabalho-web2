@@ -1,0 +1,81 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="fw-bold mb-1"><i class="bi bi-people text-primary me-2"></i>Usuários do Sistema</h2>
+    <p class="text-muted mb-0">Relacionamento 1:N entre Perfil (1) e Usuários (N).</p>
+  </div>
+  <% if (oUsuarioLogado.cPerfilNome === 'ADMIN') { %>
+    <a href="/usuarios/novo" class="btn btn-primary d-flex align-items-center gap-1 shadow-sm">
+      <i class="bi bi-person-plus"></i> Novo Usuário
+    </a>
+  <% } %>
+</div>
+
+<% if (cSucesso) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i><%= cSucesso %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<% if (cErro) { %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<div class="card bg-white p-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Perfil (1:N)</th>
+          <th>Status</th>
+          <th>Transações</th>
+          <th class="text-end text-nowrap" style="min-width: 105px;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% mUsuarios.forEach(u => { %>
+          <tr>
+            <td><strong>#<%= u.nId %></strong></td>
+            <td><strong><%= u.cNome %></strong></td>
+            <td><%= u.cEmail %></td>
+            <td>
+              <span class="badge <%= u.oPerfil.cNome === 'ADMIN' ? 'badge-perfil-admin' : (u.oPerfil.cNome === 'GERENTE' ? 'badge-perfil-gerente' : 'badge-perfil-usuario') %>">
+                <%= u.oPerfil.cNome %>
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-<%= u.lAtivo ? 'success' : 'secondary' %>">
+                <%= u.lAtivo ? 'Ativo' : 'Inativo' %>
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border">
+                <%= u._count ? u._count.mTransacoes : 0 %> registros
+              </span>
+            </td>
+            <td class="text-end text-nowrap">
+              <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                <a href="/usuarios/<%= u.nId %>/editar" class="btn btn-sm btn-outline-primary btn-acao" title="Editar">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <% if (oUsuarioLogado.cPerfilNome === 'ADMIN' && u.nId !== oUsuarioLogado.nId) { %>
+                  <form action="/usuarios/<%= u.nId %>/excluir" method="POST" class="d-inline m-0" onsubmit="return confirm('Confirma a exclusão deste usuário e seus registros vinculados?')">
+                    <button type="submit" class="btn btn-sm btn-outline-danger btn-acao" title="Excluir">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                <% } %>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

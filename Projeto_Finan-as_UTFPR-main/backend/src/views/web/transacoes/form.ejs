@@ -1,0 +1,105 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card bg-white p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+        <h4 class="fw-bold mb-0">
+          <i class="bi <%= lEdicao ? 'bi-pencil-square text-primary' : 'bi-plus-circle text-success' %> me-2"></i>
+          <%= lEdicao ? 'Editar Transação #' + oTransacao.nId : 'Registrar Nova Transação' %>
+        </h4>
+        <a href="/transacoes" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Voltar
+        </a>
+      </div>
+
+      <% if (cErro) { %>
+        <div class="alert alert-danger" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+        </div>
+      <% } %>
+
+      <form action="<%= lEdicao ? '/transacoes/' + oTransacao.nId + '/editar' : '/transacoes' %>" method="POST">
+        <div class="row mb-3">
+          <div class="col-md-8">
+            <label for="cDescricao" class="form-label fw-semibold">Descrição *</label>
+            <input type="text" class="form-control" id="cDescricao" name="cDescricao" value="<%= oTransacao.cDescricao || '' %>" required placeholder="Ex: Pagamento Mensalidade, Aluguel, Supermercado">
+          </div>
+          <div class="col-md-4">
+            <label for="nValor" class="form-label fw-semibold">Valor (R$) *</label>
+            <input type="number" step="0.01" min="0.01" class="form-control" id="nValor" name="nValor" value="<%= oTransacao.nValor || '' %>" required placeholder="0.00">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label for="cTipo" class="form-label fw-semibold">Tipo Financeiro *</label>
+            <select class="form-select" id="cTipo" name="cTipo" required>
+              <option value="DESPESA" <%= (oTransacao.cTipo === 'DESPESA') ? 'selected' : '' %>>Despesa (-)</option>
+              <option value="RECEITA" <%= (oTransacao.cTipo === 'RECEITA') ? 'selected' : '' %>>Receita (+)</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="nCategoriaId" class="form-label fw-semibold">Categoria (1:N) *</label>
+            <select class="form-select" id="nCategoriaId" name="nCategoriaId" required>
+              <option value="">Selecione uma categoria...</option>
+              <% mCategorias.forEach(c => { %>
+                <option value="<%= c.nId %>" <%= (oTransacao.nCategoriaId == c.nId) ? 'selected' : '' %>>
+                  <%= c.cNome %> (<%= c.cTipo %>)
+                </option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="dData" class="form-label fw-semibold">Data da Operação *</label>
+            <input type="date" class="form-control" id="dData" name="dData" value="<%= oTransacao.dData || '' %>" required>
+          </div>
+        </div>
+
+        <% if (mUsuarios && mUsuarios.length > 0) { %>
+          <div class="mb-3">
+            <label for="nUsuarioId" class="form-label fw-semibold">Usuário Titular (1:N) *</label>
+            <select class="form-select" id="nUsuarioId" name="nUsuarioId" required>
+              <% mUsuarios.forEach(u => { %>
+                <option value="<%= u.nId %>" <%= (oTransacao.nUsuarioId == u.nId) ? 'selected' : '' %>>
+                  <%= u.cNome %> (<%= u.cEmail %>)
+                </option>
+              <% }) %>
+            </select>
+          </div>
+        <% } %>
+
+        <!-- Seleção de Tags: Relacionamento N:N -->
+        <div class="mb-3 p-3 bg-light rounded border">
+          <label class="form-label fw-semibold d-block mb-1">
+            <i class="bi bi-bookmark-star text-primary me-1"></i> Associar Tags (Relacionamento Muitos para Muitos - N:N)
+          </label>
+          <small class="text-muted d-block mb-2">Marque as tags correspondentes a esta transação:</small>
+          
+          <div class="d-flex flex-wrap gap-2">
+            <% mTags.forEach(t => { %>
+              <div class="form-check form-check-inline border rounded px-3 py-1 bg-white shadow-sm">
+                <input class="form-check-input" type="checkbox" id="tag_<%= t.nId %>" name="mTagsIds" value="<%= t.nId %>" <%= (mTagsSelecionadas && mTagsSelecionadas.includes(t.nId)) ? 'checked' : '' %>>
+                <label class="form-check-label fw-semibold" for="tag_<%= t.nId %>" style="color: <%= t.cCor %>;">
+                  #<%= t.cNome %>
+                </label>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+
+        <div class="mb-4 form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="lPago" name="lPago" value="true" <%= (oTransacao.lPago === undefined || oTransacao.lPago) ? 'checked' : '' %>>
+          <label class="form-check-label" for="lPago">Transação já quitada / efetivada</label>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/transacoes" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-check-lg me-1"></i> <%= lEdicao ? 'Salvar Alterações' : 'Registrar Transação' %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

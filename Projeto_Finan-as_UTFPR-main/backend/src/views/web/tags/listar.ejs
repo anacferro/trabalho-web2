@@ -1,0 +1,80 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="fw-bold mb-1"><i class="bi bi-bookmark-star text-primary me-2"></i>Tags Financeiras</h2>
+    <p class="text-muted mb-0">Requisito: relacionamento Muitos para Muitos (N:N) persistido no banco com Transações.</p>
+  </div>
+  <% if (oUsuarioLogado.cPerfilNome === 'ADMIN' || oUsuarioLogado.cPerfilNome === 'GERENTE') { %>
+    <a href="/tags/novo" class="btn btn-primary d-flex align-items-center gap-1 shadow-sm">
+      <i class="bi bi-plus-lg"></i> Nova Tag
+    </a>
+  <% } %>
+</div>
+
+<% if (cSucesso) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i><%= cSucesso %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<% if (cErro) { %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<div class="card bg-white p-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Tag</th>
+          <th>Cor</th>
+          <th>Transações Associadas (N:N)</th>
+          <th class="text-end text-nowrap" style="min-width: 105px;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% mTags.forEach(t => { %>
+          <tr>
+            <td><strong>#<%= t.nId %></strong></td>
+            <td>
+              <span class="badge rounded-pill fs-6 text-white" style="background-color: <%= t.cCor %>;">
+                #<%= t.cNome %>
+              </span>
+            </td>
+            <td>
+              <span class="d-inline-flex align-items-center gap-2">
+                <span style="display:inline-block;width:18px;height:18px;border-radius:4px;background-color:<%= t.cCor %>"></span>
+                <code><%= t.cCor %></code>
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border">
+                <%= t._count ? t._count.mTransacoes : 0 %> vínculo(s) N:N
+              </span>
+            </td>
+            <td class="text-end text-nowrap">
+              <% if (oUsuarioLogado.cPerfilNome === 'ADMIN' || oUsuarioLogado.cPerfilNome === 'GERENTE') { %>
+                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                  <a href="/tags/<%= t.nId %>/editar" class="btn btn-sm btn-outline-primary btn-acao" title="Editar">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <form action="/tags/<%= t.nId %>/excluir" method="POST" class="d-inline m-0" onsubmit="return confirm('Confirma a exclusão desta tag?')">
+                    <button type="submit" class="btn btn-sm btn-outline-danger btn-acao" title="Excluir">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              <% } else { %>
+                <span class="text-muted small">Visualização</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

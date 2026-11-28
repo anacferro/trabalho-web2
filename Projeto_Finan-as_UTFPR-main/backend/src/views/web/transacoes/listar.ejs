@@ -1,0 +1,141 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="fw-bold mb-1"><i class="bi bi-arrow-left-right text-primary me-2"></i>Transações Financeiras</h2>
+    <p class="text-muted mb-0">Contempla 1:N com Usuário e Categoria, e relacionamento N:N com Tags.</p>
+  </div>
+  <a href="/transacoes/novo" class="btn btn-primary d-flex align-items-center gap-1 shadow-sm">
+    <i class="bi bi-plus-lg"></i> Nova Transação
+  </a>
+</div>
+
+<% if (cSucesso) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i><%= cSucesso %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<% if (cErro) { %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<!-- Filtros de Busca -->
+<div class="card bg-white p-3 mb-4">
+  <form action="/transacoes" method="GET" class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label small fw-semibold">Tipo</label>
+      <select name="cTipo" class="form-select form-select-sm">
+        <option value="">Todos os tipos</option>
+        <option value="RECEITA" <%= oFiltros.cTipo === 'RECEITA' ? 'selected' : '' %>>Receitas (+)</option>
+        <option value="DESPESA" <%= oFiltros.cTipo === 'DESPESA' ? 'selected' : '' %>>Despesas (-)</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label small fw-semibold">Categoria (1:N)</label>
+      <select name="nCategoriaId" class="form-select form-select-sm">
+        <option value="">Todas as categorias</option>
+        <% mCategorias.forEach(c => { %>
+          <option value="<%= c.nId %>" <%= oFiltros.nCategoriaId == c.nId ? 'selected' : '' %>><%= c.cNome %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label small fw-semibold">Filtrar por Tag (N:N)</label>
+      <select name="nTagId" class="form-select form-select-sm">
+        <option value="">Todas as tags</option>
+        <% mTags.forEach(t => { %>
+          <option value="<%= t.nId %>" <%= oFiltros.nTagId == t.nId ? 'selected' : '' %>>#<%= t.cNome %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="col-md-3 d-flex gap-2">
+      <button type="submit" class="btn btn-sm btn-primary flex-grow-1">
+        <i class="bi bi-filter"></i> Filtrar
+      </button>
+      <a href="/transacoes" class="btn btn-sm btn-outline-secondary" title="Limpar Filtros">
+        <i class="bi bi-arrow-counterclockwise"></i>
+      </a>
+    </div>
+  </form>
+</div>
+
+<!-- Tabela de Transações -->
+<div class="card bg-white p-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Data</th>
+          <th>Descrição</th>
+          <th>Categoria (1:N)</th>
+          <th>Tags (N:N)</th>
+          <th>Status</th>
+          <th>Usuário</th>
+          <th class="text-end">Valor</th>
+          <th class="text-end text-nowrap" style="min-width: 105px;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (mTransacoes && mTransacoes.length > 0) { %>
+          <% mTransacoes.forEach(t => { %>
+            <tr>
+              <td><%= new Date(t.dData).toLocaleDateString('pt-BR') %></td>
+              <td>
+                <span class="fw-semibold"><%= t.cDescricao %></span>
+              </td>
+              <td>
+                <span class="badge text-white" style="background-color: <%= t.oCategoria.cCor %>;">
+                  <i class="bi <%= t.oCategoria.cIcone %> me-1"></i><%= t.oCategoria.cNome %>
+                </span>
+              </td>
+              <td>
+                <% if (t.mTags && t.mTags.length > 0) { %>
+                  <% t.mTags.forEach(tagAssoc => { %>
+                    <span class="badge rounded-pill text-white me-1" style="background-color: <%= tagAssoc.oTag.cCor %>;">
+                      #<%= tagAssoc.oTag.cNome %>
+                    </span>
+                  <% }) %>
+                <% } else { %>
+                  <span class="text-muted small">Sem tags</span>
+                <% } %>
+              </td>
+              <td>
+                <span class="badge bg-<%= t.lPago ? 'success' : 'warning text-dark' %>">
+                  <%= t.lPago ? 'Efetivado' : 'Pendente' %>
+                </span>
+              </td>
+              <td>
+                <small class="text-muted"><i class="bi bi-person me-1"></i><%= t.oUsuario ? t.oUsuario.cNome : '-' %></small>
+              </td>
+              <td class="text-end fw-bold text-<%= t.cTipo === 'RECEITA' ? 'success' : 'danger' %>">
+                <%= t.cTipo === 'RECEITA' ? '+' : '-' %> R$ <%= t.nValor.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) %>
+              </td>
+              <td class="text-end text-nowrap">
+                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                  <a href="/transacoes/<%= t.nId %>/editar" class="btn btn-sm btn-outline-primary btn-acao" title="Editar">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <form action="/transacoes/<%= t.nId %>/excluir" method="POST" class="d-inline m-0" onsubmit="return confirm('Confirma a exclusão desta transação?')">
+                    <button type="submit" class="btn btn-sm btn-outline-danger btn-acao" title="Excluir">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="8" class="text-center text-muted py-4">Nenhuma transação encontrada com os filtros selecionados.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

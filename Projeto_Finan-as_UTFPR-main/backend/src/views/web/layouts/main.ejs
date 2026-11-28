@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= cTitulo || "Finanças UTFPR - Web 2" %></title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .nav-link.active {
+      font-weight: 600;
+      color: #3b82f6 !important;
+    }
+    .badge-perfil {
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+    .card {
+      border: none;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      border-radius: 0.75rem;
+    }
+    .table-hover tbody tr:hover {
+      background-color: rgba(59, 130, 246, 0.04);
+    }
+    .btn-acao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 0.375rem;
+    }
+    .badge-perfil-admin {
+      background-color: #172554 !important;
+      color: #ffffff !important;
+      border: 1px solid #1e40af;
+    }
+    .badge-perfil-gerente {
+      background-color: #fde047 !important;
+      color: #713f12 !important;
+      border: 1px solid #ca8a04;
+      font-weight: 600;
+    }
+    .badge-perfil-usuario {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border: 1px solid #0369a1;
+    }
+
+    /* ========================================================
+       TEMA ADMIN: Tonalidades Azul Escuro (Navy / Dark Blue)
+       ======================================================== */
+    body.tema-admin {
+      background-color: #f8fafc;
+    }
+    body.tema-admin .navbar {
+      background-color: #0b132b !important;
+      border-top: 4px solid #1e3a8a;
+    }
+    body.tema-admin .navbar-brand span.text-primary,
+    body.tema-admin .navbar-brand i.text-primary {
+      color: #93c5fd !important;
+    }
+    body.tema-admin .nav-link.active {
+      color: #93c5fd !important;
+      border-bottom: 2px solid #3b82f6;
+    }
+    body.tema-admin .btn-primary {
+      background-color: #172554 !important;
+      border-color: #0f172a !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.25);
+    }
+    body.tema-admin .btn-primary:hover,
+    body.tema-admin .btn-primary:focus {
+      background-color: #0f172a !important;
+      border-color: #020617 !important;
+      color: #ffffff !important;
+    }
+    body.tema-admin .btn-outline-primary {
+      border-color: #172554 !important;
+      color: #172554 !important;
+    }
+    body.tema-admin .btn-outline-primary:hover {
+      background-color: #172554 !important;
+      color: #ffffff !important;
+    }
+    body.tema-admin .text-primary {
+      color: #172554 !important;
+    }
+    body.tema-admin .border-primary {
+      border-color: #172554 !important;
+    }
+    body.tema-admin .faixa-perfil {
+      background-color: #172554;
+      color: #ffffff;
+      border-bottom: 1px solid #1e3a8a;
+    }
+
+    /* ========================================================
+       TEMA GERENTE: Tonalidades Amarelas / Âmbar Dourado
+       ======================================================== */
+    body.tema-gerente {
+      background-color: #fffdf5;
+    }
+    body.tema-gerente .navbar {
+      background-color: #18181b !important;
+      border-top: 4px solid #eab308;
+    }
+    body.tema-gerente .navbar-brand span.text-primary,
+    body.tema-gerente .navbar-brand i.text-primary {
+      color: #facc15 !important;
+    }
+    body.tema-gerente .nav-link.active {
+      color: #facc15 !important;
+      border-bottom: 2px solid #eab308;
+    }
+    body.tema-gerente .btn-primary {
+      background-color: #eab308 !important;
+      border-color: #ca8a04 !important;
+      color: #422006 !important;
+      font-weight: 600 !important;
+      box-shadow: 0 2px 4px rgba(202, 138, 4, 0.25);
+    }
+    body.tema-gerente .btn-primary:hover,
+    body.tema-gerente .btn-primary:focus {
+      background-color: #ca8a04 !important;
+      border-color: #a16207 !important;
+      color: #ffffff !important;
+    }
+    body.tema-gerente .btn-outline-primary {
+      border-color: #ca8a04 !important;
+      color: #854d0e !important;
+    }
+    body.tema-gerente .btn-outline-primary:hover {
+      background-color: #eab308 !important;
+      color: #422006 !important;
+    }
+    body.tema-gerente .text-primary {
+      color: #a16207 !important;
+    }
+    body.tema-gerente .border-primary {
+      border-color: #eab308 !important;
+    }
+    body.tema-gerente .faixa-perfil {
+      background-color: #fef08a;
+      color: #713f12;
+      border-bottom: 1px solid #facc15;
+    }
+
+    /* ========================================================
+       TEMA USUARIO: Tonalidade Azul Suave Padrão
+       ======================================================== */
+    body.tema-usuario .navbar {
+      border-top: 4px solid #0284c7;
+    }
+    body.tema-usuario .faixa-perfil {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border-bottom: 1px solid #bae6fd;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100 tema-<%= (typeof oUsuarioLogado !== 'undefined' && oUsuarioLogado && oUsuarioLogado.cPerfilNome) ? oUsuarioLogado.cPerfilNome.toLowerCase() : 'padrao' %>">
+
+  <!-- Barra de Navegação Superior -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm py-2">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/dashboard">
+        <i class="bi bi-wallet2 text-primary fs-4"></i>
+        <span>Finanças <span class="text-primary">UTFPR</span></span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item">
+            <a class="nav-link <%= typeof cRotaAtiva !== 'undefined' && cRotaAtiva === 'dashboard' ? 'active' : '' %>" href="/dashboard">
+              <i class="bi bi-speedometer2 me-1"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= typeof cRotaAtiva !== 'undefined' && cRotaAtiva === 'transacoes' ? 'active' : '' %>" href="/transacoes">
+              <i class="bi bi-arrow-left-right me-1"></i> Transações
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= typeof cRotaAtiva !== 'undefined' && cRotaAtiva === 'categorias' ? 'active' : '' %>" href="/categorias">
+              <i class="bi bi-tags me-1"></i> Categorias
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= typeof cRotaAtiva !== 'undefined' && cRotaAtiva === 'tags' ? 'active' : '' %>" href="/tags">
+              <i class="bi bi-bookmark-star me-1"></i> Tags (N:N)
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= typeof cRotaAtiva !== 'undefined' && cRotaAtiva === 'orcamentos' ? 'active' : '' %>" href="/orcamentos">
+              <i class="bi bi-piggy-bank me-1"></i> Orçamentos
+            </a>
+          </li>
+
+          <!-- Itens visíveis apenas para Administrador ou Gerente -->
+          <% if (typeof oUsuarioLogado !== 'undefined' && (oUsuarioLogado.cPerfilNome === 'ADMIN' || oUsuarioLogado.cPerfilNome === 'GERENTE')) { %>
+            <li class="nav-item">
+              <a class="nav-link <%= typeof cRotaAtiva !== 'undefined' && cRotaAtiva === 'usuarios' ? 'active' : '' %>" href="/usuarios">
+                <i class="bi bi-people me-1"></i> Usuários
+              </a>
+            </li>
+          <% } %>
+
+          <% if (typeof oUsuarioLogado !== 'undefined' && oUsuarioLogado.cPerfilNome === 'ADMIN') { %>
+            <li class="nav-item">
+              <a class="nav-link <%= typeof cRotaAtiva !== 'undefined' && cRotaAtiva === 'perfis' ? 'active' : '' %>" href="/perfis">
+                <i class="bi bi-shield-lock me-1"></i> Perfis
+              </a>
+            </li>
+          <% } %>
+        </ul>
+
+        <!-- Lado direito: Documentação Swagger e Perfil do Usuário -->
+        <div class="d-flex align-items-center gap-3">
+          <a href="/api/docs" target="_blank" class="btn btn-sm btn-outline-info d-flex align-items-center gap-1">
+            <i class="bi bi-file-code"></i> API Swagger Docs
+          </a>
+
+          <% if (typeof oUsuarioLogado !== 'undefined') { %>
+            <div class="dropdown">
+              <button class="btn btn-outline-light btn-sm dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle"></i>
+                <span><%= oUsuarioLogado.cNome %></span>
+                <span class="badge <%= oUsuarioLogado.cPerfilNome === 'ADMIN' ? 'badge-perfil-admin' : (oUsuarioLogado.cPerfilNome === 'GERENTE' ? 'badge-perfil-gerente' : 'badge-perfil-usuario') %> badge-perfil">
+                  <%= oUsuarioLogado.cPerfilNome %>
+                </span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow">
+                <li><h6 class="dropdown-header"><%= oUsuarioLogado.cEmail %></h6></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="/logout"><i class="bi bi-box-arrow-right me-2"></i>Sair do Sistema</a></li>
+              </ul>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Faixa Indicadora do Perfil Ativo -->
+  <% if (typeof oUsuarioLogado !== 'undefined' && oUsuarioLogado) { %>
+    <div class="faixa-perfil py-1 px-4 small d-flex justify-content-between align-items-center flex-wrap shadow-sm">
+      <div>
+        <i class="bi bi-shield-shaded me-1"></i>
+        <span>Perfil Ativo: <strong><%= oUsuarioLogado.cPerfilNome %></strong> &bull; Conectado como <%= oUsuarioLogado.cNome %></span>
+      </div>
+      <div class="d-none d-md-block opacity-75">
+        <% if (oUsuarioLogado.cPerfilNome === 'ADMIN') { %>
+          <i class="bi bi-check-all me-1"></i>Acesso Total (CRUD em todas as tabelas)
+        <% } else if (oUsuarioLogado.cPerfilNome === 'GERENTE') { %>
+          <i class="bi bi-gear-wide-connected me-1"></i>Gestão Operacional (Categorias, Tags, Orçamentos e Relatórios)
+        <% } else { %>
+          <i class="bi bi-person me-1"></i>Gestão de Finanças Pessoais
+        <% } %>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- Conteúdo Principal -->
+  <main class="container-fluid px-4 py-4 flex-grow-1">
+    <%- body %>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-top py-3 mt-auto">
+    <div class="container-fluid px-4 d-flex flex-wrap justify-content-between align-items-center text-muted small">
+      <div>
+        <strong>UTFPR</strong> — Trabalho de Programação para Web 2 (2026) | Arquitetura MVC & API REST
+      </div>
+      <div>
+        NodeJS • Express • Prisma • SQLite • JWT
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

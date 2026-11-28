@@ -1,0 +1,26 @@
+<div class="row justify-content-center py-5">
+  <div class="col-md-6 text-center">
+    <div class="display-1 text-danger mb-3">
+      <i class="bi bi-shield-x"></i> 403
+    </div>
+    <h2 class="fw-bold mb-3"><%= cTitulo || "Acesso Não Permitido" %></h2>
+    <p class="text-muted fs-5 mb-4">
+      <%= cMensagem || "Seu perfil de usuário não possui as permissões necessárias para acessar este recurso." %>
+    </p>
+
+    <% if (typeof mPerfisPermitidos !== 'undefined' && mPerfisPermitidos.length > 0) { %>
+      <div class="alert alert-light border d-inline-block text-start mb-4">
+        <small class="text-muted d-block fw-semibold mb-1">Perfis com acesso a esta funcionalidade:</small>
+        <% mPerfisPermitidos.forEach(p => { %>
+          <span class="badge bg-secondary me-1"><%= p %></span>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <div>
+      <a href="/dashboard" class="btn btn-primary px-4">
+        <i class="bi bi-arrow-left me-1"></i> Voltar ao Dashboard
+      </a>
+    </div>
+  </div>
+</div>

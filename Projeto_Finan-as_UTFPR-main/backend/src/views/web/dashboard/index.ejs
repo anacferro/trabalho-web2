@@ -1,0 +1,168 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <h2 class="fw-bold mb-0">Painel Financeiro</h2>
+      <span class="badge <%= oUsuarioLogado.cPerfilNome === 'ADMIN' ? 'badge-perfil-admin' : (oUsuarioLogado.cPerfilNome === 'GERENTE' ? 'badge-perfil-gerente' : 'badge-perfil-usuario') %> px-3 py-1 fs-6">
+        Perfil <%= oUsuarioLogado.cPerfilNome %>
+      </span>
+    </div>
+    <p class="text-muted mb-0">Bem-vindo(a), <strong><%= oUsuarioLogado.cNome %></strong>! Visualização geral do sistema.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/transacoes/novo" class="btn btn-primary d-flex align-items-center gap-1 shadow-sm">
+      <i class="bi bi-plus-circle"></i> Nova Transação
+    </a>
+  </div>
+</div>
+
+<!-- Cards de Resumo Financeiro -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card p-3 border-start border-4 border-<%= oTotais.nSaldoAtual >= 0 ? 'success' : 'danger' %> bg-white">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase">Saldo Atual</span>
+          <h3 class="fw-bold my-1 text-<%= oTotais.nSaldoAtual >= 0 ? 'success' : 'danger' %>">
+            R$ <%= oTotais.nSaldoAtual.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) %>
+          </h3>
+          <span class="small text-muted"><i class="bi bi-info-circle me-1"></i>Receitas menos Despesas</span>
+        </div>
+        <div class="p-3 rounded-circle bg-<%= oTotais.nSaldoAtual >= 0 ? 'success' : 'danger' %> bg-opacity-10 text-<%= oTotais.nSaldoAtual >= 0 ? 'success' : 'danger' %>">
+          <i class="bi bi-wallet2 fs-2"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3 border-start border-4 border-success bg-white">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase">Total de Receitas</span>
+          <h3 class="fw-bold my-1 text-success">
+            R$ <%= oTotais.nTotalReceitas.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) %>
+          </h3>
+          <span class="small text-muted"><i class="bi bi-arrow-up-circle me-1"></i>Entradas registradas</span>
+        </div>
+        <div class="p-3 rounded-circle bg-success bg-opacity-10 text-success">
+          <i class="bi bi-graph-up-arrow fs-2"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3 border-start border-4 border-danger bg-white">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted small fw-semibold text-uppercase">Total de Despesas</span>
+          <h3 class="fw-bold my-1 text-danger">
+            R$ <%= oTotais.nTotalDespesas.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) %>
+          </h3>
+          <span class="small text-muted"><i class="bi bi-arrow-down-circle me-1"></i>Saídas registradas</span>
+        </div>
+        <div class="p-3 rounded-circle bg-danger bg-opacity-10 text-danger">
+          <i class="bi bi-graph-down-arrow fs-2"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cards de Entidades do Banco (Demonstração dos Relacionamentos) -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card p-3 bg-white text-center">
+      <span class="text-muted small fw-semibold">Transações</span>
+      <h4 class="fw-bold my-1 text-primary"><%= oTotais.nTotalTransacoes %></h4>
+      <small class="text-muted">1:N com Usuário & Categoria</small>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card p-3 bg-white text-center">
+      <span class="text-muted small fw-semibold">Categorias</span>
+      <h4 class="fw-bold my-1 text-info"><%= oTotais.nTotalCategorias %></h4>
+      <small class="text-muted">1:N com Transações</small>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card p-3 bg-white text-center">
+      <span class="text-muted small fw-semibold">Tags (N:N)</span>
+      <h4 class="fw-bold my-1 text-warning"><%= oTotais.nTotalTags %></h4>
+      <small class="text-muted">Muitos para Muitos</small>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card p-3 bg-white text-center">
+      <span class="text-muted small fw-semibold">Orçamentos</span>
+      <h4 class="fw-bold my-1 text-purple"><%= oTotais.nTotalOrcamentos %></h4>
+      <small class="text-muted">1:N com Usuário</small>
+    </div>
+  </div>
+</div>
+
+<!-- Tabela de Últimas Transações -->
+<div class="card bg-white p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">Últimas Transações e Tags (N:N)</h5>
+    <a href="/transacoes" class="btn btn-sm btn-outline-primary">Ver todas</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Data</th>
+          <th>Descrição</th>
+          <th>Categoria</th>
+          <th>Tags (N:N)</th>
+          <th>Tipo</th>
+          <th class="text-end">Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (oTotais.mUltimasTransacoes && oTotais.mUltimasTransacoes.length > 0) { %>
+          <% oTotais.mUltimasTransacoes.forEach(t => { %>
+            <tr>
+              <td><%= new Date(t.dData).toLocaleDateString('pt-BR') %></td>
+              <td>
+                <span class="fw-semibold"><%= t.cDescricao %></span>
+                <% if (t.oUsuario) { %>
+                  <br><small class="text-muted"><i class="bi bi-person"></i> <%= t.oUsuario.cNome %></small>
+                <% } %>
+              </td>
+              <td>
+                <span class="badge" style="background-color: <%= t.oCategoria.cCor %>;">
+                  <i class="bi <%= t.oCategoria.cIcone %> me-1"></i><%= t.oCategoria.cNome %>
+                </span>
+              </td>
+              <td>
+                <% if (t.mTags && t.mTags.length > 0) { %>
+                  <% t.mTags.forEach(tagAssoc => { %>
+                    <span class="badge rounded-pill me-1" style="background-color: <%= tagAssoc.oTag.cCor %>;">
+                      #<%= tagAssoc.oTag.cNome %>
+                    </span>
+                  <% }) %>
+                <% } else { %>
+                  <span class="text-muted small">Sem tags</span>
+                <% } %>
+              </td>
+              <td>
+                <span class="badge bg-<%= t.cTipo === 'RECEITA' ? 'success' : 'danger' %> bg-opacity-10 text-<%= t.cTipo === 'RECEITA' ? 'success' : 'danger' %>">
+                  <%= t.cTipo %>
+                </span>
+              </td>
+              <td class="text-end fw-bold text-<%= t.cTipo === 'RECEITA' ? 'success' : 'danger' %>">
+                <%= t.cTipo === 'RECEITA' ? '+' : '-' %> R$ <%= t.nValor.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) %>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">Nenhuma transação registrada até o momento.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

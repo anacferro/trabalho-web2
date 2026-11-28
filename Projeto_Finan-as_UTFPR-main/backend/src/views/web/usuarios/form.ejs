@@ -1,0 +1,68 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card bg-white p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+        <h4 class="fw-bold mb-0">
+          <i class="bi <%= lEdicao ? 'bi-pencil-square text-primary' : 'bi-person-plus text-success' %> me-2"></i>
+          <%= lEdicao ? 'Editar Usuário #' + oUsuario.nId : 'Cadastrar Novo Usuário' %>
+        </h4>
+        <a href="/usuarios" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Voltar
+        </a>
+      </div>
+
+      <% if (cErro) { %>
+        <div class="alert alert-danger" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+        </div>
+      <% } %>
+
+      <form action="<%= lEdicao ? '/usuarios/' + oUsuario.nId + '/editar' : '/usuarios' %>" method="POST">
+        <div class="mb-3">
+          <label for="cNome" class="form-label fw-semibold">Nome Completo *</label>
+          <input type="text" class="form-control" id="cNome" name="cNome" value="<%= oUsuario.cNome || '' %>" required placeholder="Ex: Lucas Cagnini">
+        </div>
+
+        <div class="mb-3">
+          <label for="cEmail" class="form-label fw-semibold">E-mail *</label>
+          <input type="email" class="form-control" id="cEmail" name="cEmail" value="<%= oUsuario.cEmail || '' %>" required placeholder="usuario@utfpr.edu.br">
+        </div>
+
+        <div class="mb-3">
+          <label for="cSenha" class="form-label fw-semibold">
+            Senha <%= lEdicao ? '(Deixe em branco para manter a atual)' : '*' %>
+          </label>
+          <input type="password" class="form-control" id="cSenha" name="cSenha" <%= lEdicao ? '' : 'required' %> placeholder="Mínimo de caracteres">
+        </div>
+
+        <% if (oUsuarioLogado.cPerfilNome === 'ADMIN') { %>
+          <div class="mb-3">
+            <label for="nPerfilId" class="form-label fw-semibold">Perfil de Acesso (1:N) *</label>
+            <select class="form-select" id="nPerfilId" name="nPerfilId" required>
+              <option value="">Selecione um perfil...</option>
+              <% mPerfis.forEach(p => { %>
+                <option value="<%= p.nId %>" <%= (oUsuario.nPerfilId == p.nId) ? 'selected' : '' %>>
+                  <%= p.cNome %> — <%= p.cDescricao %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="mb-4 form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="lAtivo" name="lAtivo" value="true" <%= (oUsuario.lAtivo === undefined || oUsuario.lAtivo) ? 'checked' : '' %>>
+            <label class="form-check-label" for="lAtivo">Usuário Ativo</label>
+          </div>
+        <% } else { %>
+          <input type="hidden" name="nPerfilId" value="<%= oUsuario.nPerfilId %>">
+        <% } %>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/usuarios" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-check-lg me-1"></i> <%= lEdicao ? 'Salvar Alterações' : 'Criar Usuário' %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

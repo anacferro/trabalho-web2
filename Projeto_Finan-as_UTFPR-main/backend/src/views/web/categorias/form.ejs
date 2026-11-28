@@ -1,0 +1,54 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card bg-white p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+        <h4 class="fw-bold mb-0">
+          <i class="bi <%= lEdicao ? 'bi-pencil-square text-primary' : 'bi-plus-circle text-success' %> me-2"></i>
+          <%= lEdicao ? 'Editar Categoria #' + oCategoria.nId : 'Cadastrar Nova Categoria' %>
+        </h4>
+        <a href="/categorias" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Voltar
+        </a>
+      </div>
+
+      <% if (cErro) { %>
+        <div class="alert alert-danger" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+        </div>
+      <% } %>
+
+      <form action="<%= lEdicao ? '/categorias/' + oCategoria.nId + '/editar' : '/categorias' %>" method="POST">
+        <div class="mb-3">
+          <label for="cNome" class="form-label fw-semibold">Nome da Categoria *</label>
+          <input type="text" class="form-control" id="cNome" name="cNome" value="<%= oCategoria.cNome || '' %>" required placeholder="Ex: Alimentação, Lazer, Salário">
+        </div>
+
+        <div class="mb-3">
+          <label for="cTipo" class="form-label fw-semibold">Tipo Financeiro *</label>
+          <select class="form-select" id="cTipo" name="cTipo" required>
+            <option value="DESPESA" <%= (oCategoria.cTipo === 'DESPESA') ? 'selected' : '' %>>Despesa (Saída)</option>
+            <option value="RECEITA" <%= (oCategoria.cTipo === 'RECEITA') ? 'selected' : '' %>>Receita (Entrada)</option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="cCor" class="form-label fw-semibold">Cor de Identificação</label>
+            <input type="color" class="form-control form-control-color w-100" id="cCor" name="cCor" value="<%= oCategoria.cCor || '#4F46E5' %>">
+          </div>
+          <div class="col-md-6">
+            <label for="cIcone" class="form-label fw-semibold">Ícone Bootstrap</label>
+            <input type="text" class="form-control" id="cIcone" name="cIcone" value="<%= oCategoria.cIcone || 'bi-tag' %>" placeholder="Ex: bi-cart, bi-house, bi-wallet">
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/categorias" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-check-lg me-1"></i> <%= lEdicao ? 'Salvar Alterações' : 'Criar Categoria' %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

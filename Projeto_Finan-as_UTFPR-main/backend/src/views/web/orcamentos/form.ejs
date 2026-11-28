@@ -1,0 +1,83 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card bg-white p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+        <h4 class="fw-bold mb-0">
+          <i class="bi <%= lEdicao ? 'bi-pencil-square text-primary' : 'bi-plus-circle text-success' %> me-2"></i>
+          <%= lEdicao ? 'Editar Orçamento #' + oOrcamento.nId : 'Registrar Novo Orçamento' %>
+        </h4>
+        <a href="/orcamentos" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Voltar
+        </a>
+      </div>
+
+      <% if (cErro) { %>
+        <div class="alert alert-danger" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+        </div>
+      <% } %>
+
+      <form action="<%= lEdicao ? '/orcamentos/' + oOrcamento.nId + '/editar' : '/orcamentos' %>" method="POST">
+        <div class="mb-3">
+          <label for="cTitulo" class="form-label fw-semibold">Título do Planejamento *</label>
+          <input type="text" class="form-control" id="cTitulo" name="cTitulo" value="<%= oOrcamento.cTitulo || '' %>" required placeholder="Ex: Teto de Alimentação Novembro">
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="nValorLimite" class="form-label fw-semibold">Valor Limite (R$) *</label>
+            <input type="number" step="0.01" min="0.01" class="form-control" id="nValorLimite" name="nValorLimite" value="<%= oOrcamento.nValorLimite || '' %>" required placeholder="0.00">
+          </div>
+          <div class="col-md-6">
+            <label for="nCategoriaId" class="form-label fw-semibold">Categoria (1:N)</label>
+            <select class="form-select" id="nCategoriaId" name="nCategoriaId">
+              <option value="">Geral (Sem categoria específica)</option>
+              <% mCategorias.forEach(c => { %>
+                <option value="<%= c.nId %>" <%= (oOrcamento.nCategoriaId == c.nId) ? 'selected' : '' %>>
+                  <%= c.cNome %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="nMes" class="form-label fw-semibold">Mês de Referência *</label>
+            <select class="form-select" id="nMes" name="nMes" required>
+              <% for (let i = 1; i <= 12; i++) { %>
+                <option value="<%= i %>" <%= (oOrcamento.nMes == i) ? 'selected' : '' %>>
+                  <%= String(i).padStart(2, '0') %>
+                </option>
+              <% } %>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="nAno" class="form-label fw-semibold">Ano *</label>
+            <input type="number" class="form-control" id="nAno" name="nAno" value="<%= oOrcamento.nAno || 2026 %>" required min="2020" max="2050">
+          </div>
+        </div>
+
+        <% if (mUsuarios && mUsuarios.length > 0) { %>
+          <div class="mb-3">
+            <label for="nUsuarioId" class="form-label fw-semibold">Titular do Orçamento (1:N) *</label>
+            <select class="form-select" id="nUsuarioId" name="nUsuarioId" required>
+              <% mUsuarios.forEach(u => { %>
+                <option value="<%= u.nId %>" <%= (oOrcamento.nUsuarioId == u.nId) ? 'selected' : '' %>>
+                  <%= u.cNome %> (<%= u.cEmail %>)
+                </option>
+              <% }) %>
+            </select>
+          </div>
+        <% } %>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/orcamentos" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-check-lg me-1"></i> <%= lEdicao ? 'Salvar Alterações' : 'Criar Orçamento' %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

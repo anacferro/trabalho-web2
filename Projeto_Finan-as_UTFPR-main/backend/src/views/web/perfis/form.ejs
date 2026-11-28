@@ -1,0 +1,46 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card bg-white p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+        <h4 class="fw-bold mb-0">
+          <i class="bi <%= lEdicao ? 'bi-pencil-square text-primary' : 'bi-plus-circle text-success' %> me-2"></i>
+          <%= lEdicao ? 'Editar Perfil #' + oPerfil.nId : 'Cadastrar Novo Perfil' %>
+        </h4>
+        <a href="/perfis" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Voltar
+        </a>
+      </div>
+
+      <% if (cErro) { %>
+        <div class="alert alert-danger" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i><%= cErro %>
+        </div>
+      <% } %>
+
+      <form action="<%= lEdicao ? '/perfis/' + oPerfil.nId + '/editar' : '/perfis' %>" method="POST">
+        <div class="mb-3">
+          <label for="cNome" class="form-label fw-semibold">Nome do Perfil *</label>
+          <input type="text" class="form-control" id="cNome" name="cNome" value="<%= oPerfil.cNome || '' %>" required placeholder="Ex: AUDITOR, COORDENADOR" <%= lEdicao && ['ADMIN', 'GERENTE', 'USUARIO'].includes(oPerfil.cNome) ? 'readonly' : '' %>>
+          <small class="text-muted">Será gravado em letras maiúsculas.</small>
+        </div>
+
+        <div class="mb-3">
+          <label for="cDescricao" class="form-label fw-semibold">Descrição do Papel / Permissões *</label>
+          <textarea class="form-control" id="cDescricao" name="cDescricao" rows="3" required placeholder="Descreva as atribuições deste perfil..."><%= oPerfil.cDescricao || '' %></textarea>
+        </div>
+
+        <div class="mb-4 form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="lAtivo" name="lAtivo" value="true" <%= (oPerfil.lAtivo === undefined || oPerfil.lAtivo) ? 'checked' : '' %>>
+          <label class="form-check-label" for="lAtivo">Perfil Ativo no Sistema</label>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/perfis" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-check-lg me-1"></i> <%= lEdicao ? 'Salvar Alterações' : 'Criar Perfil' %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
