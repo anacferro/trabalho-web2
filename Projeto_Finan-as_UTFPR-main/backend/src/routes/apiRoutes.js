@@ -34,11 +34,11 @@ oApiRouter.post("/perfis", autorizarPerfisRest(["ADMIN"]), perfilApi.perfilCriar
 oApiRouter.put("/perfis/:id", autorizarPerfisRest(["ADMIN"]), perfilApi.perfilAtualizar);
 oApiRouter.delete("/perfis/:id", autorizarPerfisRest(["ADMIN"]), perfilApi.perfilExcluir);
 
-// 3. Usuários (ADMIN e GERENTE podem listar; ADMIN gerencia; USUARIO pode alterar seus dados)
+// 3. Usuários (ADMIN e GERENTE podem consultar; Apenas ADMIN gerencia, altera e exclui)
 oApiRouter.get("/usuarios", autorizarPerfisRest(["ADMIN", "GERENTE"]), usuarioApi.usuarioListar);
-oApiRouter.get("/usuarios/:id", autorizarPerfisRest(["ADMIN", "GERENTE", "USUARIO"]), usuarioApi.usuarioBuscarPorId);
+oApiRouter.get("/usuarios/:id", autorizarPerfisRest(["ADMIN", "GERENTE"]), usuarioApi.usuarioBuscarPorId);
 oApiRouter.post("/usuarios", autorizarPerfisRest(["ADMIN"]), usuarioApi.usuarioCriar);
-oApiRouter.put("/usuarios/:id", autorizarPerfisRest(["ADMIN", "GERENTE", "USUARIO"]), usuarioApi.usuarioAtualizar);
+oApiRouter.put("/usuarios/:id", autorizarPerfisRest(["ADMIN"]), usuarioApi.usuarioAtualizar);
 oApiRouter.delete("/usuarios/:id", autorizarPerfisRest(["ADMIN"]), usuarioApi.usuarioExcluir);
 
 // 4. Categorias (Todos autenticados podem ver; ADMIN e GERENTE podem gerenciar)

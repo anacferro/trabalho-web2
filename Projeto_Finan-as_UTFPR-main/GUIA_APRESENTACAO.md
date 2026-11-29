@@ -84,10 +84,11 @@ npm run dev
 - Na tela de Usuários, mostre o perfil associado. Na tela de Transações, mostre a categoria e o usuário dono da transação.
 
 ### Demonstração 3: O Controle de Acesso e Middleware de Autorização
-- Faça login com o usuário comum: `professor@email.com` / `123456`.
-- Tente acessar no navegador a URL restrita: `http://localhost:3000/perfis`.
-- O sistema interceptará via `autorizarPerfisWeb` e exibirá a página **403 - Acesso Negado**, explicando que o perfil `USUARIO` não possui permissão.
-- Faça logout e entre com o Administrador (`admin@utfpr.edu.br` / `admin123`). O menu "Perfis" e "Usuários" estará disponível com todas as opções de criação, edição e exclusão.
+- Faça login com o usuário comum: `professor@email.com` / `123456` ou `aluno@utfpr.edu.br` / `aluno123`.
+- Tente acessar no navegador a URL restrita: `http://localhost:3000/perfis` ou forçar a edição do administrador via URL: `http://localhost:3000/usuarios/1/editar`.
+- O sistema interceptará via `autorizarPerfisWeb` e exibirá a página **403 - Acesso Negado**, comprovando que o middleware bloqueia a URL mesmo se digitada diretamente.
+- Demonstre o perfil `GERENTE` (`gerente@utfpr.edu.br`): na listagem de usuários ele possui acesso restrito como **Apenas leitura**, sem botões nem rotas para editar ou alterar privilégios dos demais.
+- Faça logout e entre com o Administrador (`admin@utfpr.edu.br` / `admin123`). O menu "Perfis" e "Usuários" estará disponível com todas as opções completas de criação, edição e exclusão.
 
 ### Demonstração 4: Operações CRUD Completas
 - Mostre que é possível Criar, Listar, Editar e Excluir em:

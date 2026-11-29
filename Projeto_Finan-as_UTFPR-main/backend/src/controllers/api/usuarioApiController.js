@@ -33,7 +33,7 @@ export async function usuarioCriar(oRequisicao, oResposta) {
 export async function usuarioAtualizar(oRequisicao, oResposta) {
   try {
     const { id } = oRequisicao.params;
-    const oUsuarioAtualizado = await oUsuarioServico.usuarioAtualizar(id, oRequisicao.body);
+    const oUsuarioAtualizado = await oUsuarioServico.usuarioAtualizar(id, oRequisicao.body, oRequisicao.oUsuario);
     const { cSenha, ...oUsuarioSemSenha } = oUsuarioAtualizado;
     return oResposta.status(200).json(respostaSucesso(oUsuarioSemSenha, "Usuário atualizado com sucesso"));
   } catch (oErro) {

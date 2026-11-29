@@ -36,12 +36,12 @@ oWebRouter.get("/perfis/:id/editar", autorizarPerfisWeb(["ADMIN"]), perfilWeb.te
 oWebRouter.post("/perfis/:id/editar", autorizarPerfisWeb(["ADMIN"]), perfilWeb.atualizar);
 oWebRouter.post("/perfis/:id/excluir", autorizarPerfisWeb(["ADMIN"]), perfilWeb.excluir);
 
-// --- 2. CRUD USUÁRIOS (ADMIN / GERENTE) ---
+// --- 2. CRUD USUÁRIOS (ADMIN / GERENTE para leitura) ---
 oWebRouter.get("/usuarios", autorizarPerfisWeb(["ADMIN", "GERENTE"]), usuarioWeb.listar);
 oWebRouter.get("/usuarios/novo", autorizarPerfisWeb(["ADMIN"]), usuarioWeb.telaCriar);
 oWebRouter.post("/usuarios", autorizarPerfisWeb(["ADMIN"]), usuarioWeb.criar);
-oWebRouter.get("/usuarios/:id/editar", autorizarPerfisWeb(["ADMIN", "GERENTE", "USUARIO"]), usuarioWeb.telaEditar);
-oWebRouter.post("/usuarios/:id/editar", autorizarPerfisWeb(["ADMIN", "GERENTE", "USUARIO"]), usuarioWeb.atualizar);
+oWebRouter.get("/usuarios/:id/editar", autorizarPerfisWeb(["ADMIN"]), usuarioWeb.telaEditar);
+oWebRouter.post("/usuarios/:id/editar", autorizarPerfisWeb(["ADMIN"]), usuarioWeb.atualizar);
 oWebRouter.post("/usuarios/:id/excluir", autorizarPerfisWeb(["ADMIN"]), usuarioWeb.excluir);
 
 // --- 3. CRUD CATEGORIAS ---

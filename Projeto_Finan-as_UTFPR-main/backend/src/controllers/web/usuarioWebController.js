@@ -51,6 +51,15 @@ export async function criar(oRequisicao, oResposta) {
 
 export async function telaEditar(oRequisicao, oResposta) {
   try {
+    const oUsuarioLogado = oRequisicao.oUsuario || (oRequisicao.session && oRequisicao.session.oUsuario);
+    if (!oUsuarioLogado || oUsuarioLogado.cPerfilNome !== "ADMIN") {
+      return oResposta.status(403).render("erros/403", {
+        cTitulo: "Acesso Negado",
+        cMensagem: "Apenas administradores possuem permissão para editar usuários.",
+        mPerfisPermitidos: ["ADMIN"],
+      });
+    }
+
     const { id } = oRequisicao.params;
     const oUsuario = await oUsuarioServico.usuarioBuscarPorId(id);
     const mPerfis = await oPerfilServico.perfilListar();
@@ -70,7 +79,16 @@ export async function telaEditar(oRequisicao, oResposta) {
 export async function atualizar(oRequisicao, oResposta) {
   const { id } = oRequisicao.params;
   try {
-    await oUsuarioServico.usuarioAtualizar(id, oRequisicao.body);
+    const oUsuarioLogado = oRequisicao.oUsuario || (oRequisicao.session && oRequisicao.session.oUsuario);
+    if (!oUsuarioLogado || oUsuarioLogado.cPerfilNome !== "ADMIN") {
+      return oResposta.status(403).render("erros/403", {
+        cTitulo: "Acesso Negado",
+        cMensagem: "Apenas administradores possuem permissão para atualizar usuários.",
+        mPerfisPermitidos: ["ADMIN"],
+      });
+    }
+
+    await oUsuarioServico.usuarioAtualizar(id, oRequisicao.body, oUsuarioLogado);
     return oResposta.redirect("/usuarios?cSucesso=Usuário atualizado com sucesso!");
   } catch (oErro) {
     const mPerfis = await oPerfilServico.perfilListar();

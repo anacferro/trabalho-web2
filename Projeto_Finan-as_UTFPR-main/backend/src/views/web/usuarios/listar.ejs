@@ -60,18 +60,22 @@
               </span>
             </td>
             <td class="text-end text-nowrap">
-              <div class="d-inline-flex align-items-center justify-content-end gap-2">
-                <a href="/usuarios/<%= u.nId %>/editar" class="btn btn-sm btn-outline-primary btn-acao" title="Editar">
-                  <i class="bi bi-pencil"></i>
-                </a>
-                <% if (oUsuarioLogado.cPerfilNome === 'ADMIN' && u.nId !== oUsuarioLogado.nId) { %>
-                  <form action="/usuarios/<%= u.nId %>/excluir" method="POST" class="d-inline m-0" onsubmit="return confirm('Confirma a exclusão deste usuário e seus registros vinculados?')">
-                    <button type="submit" class="btn btn-sm btn-outline-danger btn-acao" title="Excluir">
-                      <i class="bi bi-trash"></i>
-                    </button>
-                  </form>
-                <% } %>
-              </div>
+              <% if (oUsuarioLogado.cPerfilNome === 'ADMIN') { %>
+                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                  <a href="/usuarios/<%= u.nId %>/editar" class="btn btn-sm btn-outline-primary btn-acao" title="Editar">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <% if (u.nId !== oUsuarioLogado.nId) { %>
+                    <form action="/usuarios/<%= u.nId %>/excluir" method="POST" class="d-inline m-0" onsubmit="return confirm('Confirma a exclusão deste usuário e seus registros vinculados?')">
+                      <button type="submit" class="btn btn-sm btn-outline-danger btn-acao" title="Excluir">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </form>
+                  <% } %>
+                </div>
+              <% } else { %>
+                <span class="text-muted small">Apenas leitura</span>
+              <% } %>
             </td>
           </tr>
         <% }) %>

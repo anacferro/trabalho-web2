@@ -124,9 +124,9 @@ Retorna os dados do usuário autenticado a partir do token.
 | Método | Rota | Descrição | Permissão Mínima |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/usuarios` | Lista usuários do sistema | `ADMIN`, `GERENTE` |
-| `GET` | `/api/usuarios/:id` | Detalhes do usuário por ID | `ADMIN`, `GERENTE`, `USUARIO` |
+| `GET` | `/api/usuarios/:id` | Detalhes do usuário por ID | `ADMIN`, `GERENTE` |
 | `POST` | `/api/usuarios` | Cria novo usuário | `ADMIN` |
-| `PUT` | `/api/usuarios/:id` | Atualiza usuário | `ADMIN`, `GERENTE`, `USUARIO` |
+| `PUT` | `/api/usuarios/:id` | Atualiza usuário | `ADMIN` |
 | `DELETE` | `/api/usuarios/:id` | Exclui usuário | `ADMIN` |
 
 - **Exemplo de Body para POST `/api/usuarios`:**

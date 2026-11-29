@@ -228,14 +228,14 @@ export const oSwaggerDocument = {
     "/usuarios/{id}": {
       get: {
         tags: ["Usuários"],
-        summary: "Buscar usuário por ID",
+        summary: "Buscar usuário por ID (ADMIN e GERENTE)",
         security: [{ bearerAuth: [] }],
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
         responses: { 200: { description: "Usuário encontrado" } },
       },
       put: {
         tags: ["Usuários"],
-        summary: "Atualizar usuário",
+        summary: "Atualizar usuário (Apenas ADMIN)",
         security: [{ bearerAuth: [] }],
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
         requestBody: {

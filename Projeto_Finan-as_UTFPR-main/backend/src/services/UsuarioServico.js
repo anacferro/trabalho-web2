@@ -75,7 +75,11 @@ class UsuarioServico {
     });
   }
 
-  async usuarioAtualizar(nId, oDados) {
+  async usuarioAtualizar(nId, oDados, oUsuarioSolicitante = null) {
+    if (oUsuarioSolicitante && oUsuarioSolicitante.cPerfilNome !== "ADMIN") {
+      throw new Error("Acesso negado: Apenas administradores podem atualizar dados de usuários");
+    }
+
     await this.usuarioBuscarPorId(nId);
 
     if (oDados.cEmail) {
